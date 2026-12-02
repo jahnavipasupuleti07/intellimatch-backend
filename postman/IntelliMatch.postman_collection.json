@@ -1,0 +1,256 @@
+{
+  "info": {
+    "name": "IntelliMatch - AI Resume Analyzer API",
+    "_postman_id": "a7c1c2a1-8e62-4e7e-9c12-111122223333",
+    "description": "Postman collection for testing all IntelliMatch backend REST API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Upload Resume (PDF)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.success && json.data && json.data.id) {",
+              "  pm.environment.set('resumeId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "resume",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resumes/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resumes", "upload"]
+        }
+      }
+    },
+    {
+      "name": "List Uploaded Resumes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resumes?limit=20&offset=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resumes"],
+          "query": [
+            { "key": "limit", "value": "20" },
+            { "key": "offset", "value": "0" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Resume By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resumes", "{{resumeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Analyze Resume (AI)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.success && json.data && json.data.id) {",
+              "  pm.environment.set('analysisId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeId\": {{resumeId}}\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/resume",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "resume"]
+        }
+      }
+    },
+    {
+      "name": "Match Job Description (AI)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.success && json.data && json.data.id) {",
+              "  pm.environment.set('analysisId', json.data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeId\": {{resumeId}},\n  \"jobTitle\": \"Backend Node.js Engineer\",\n  \"jobDescription\": \"We are looking for a Backend Engineer proficient in Node.js, Express.js, REST API design, SQLite/PostgreSQL, Docker, automated testing, and cloud deployment.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/match",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "match"]
+        }
+      }
+    },
+    {
+      "name": "Skill Gap Analysis (AI)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeId\": {{resumeId}},\n  \"jobTitle\": \"Backend Node.js Engineer\",\n  \"jobDescription\": \"We are looking for a Backend Engineer proficient in Node.js, Express.js, REST API design, SQLite/PostgreSQL, Kubernetes, Redis, and CI/CD pipelines.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/skill-gap",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "skill-gap"]
+        }
+      }
+    },
+    {
+      "name": "Resume Improvement Suggestions (AI)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeId\": {{resumeId}},\n  \"jobTitle\": \"Backend Node.js Engineer\",\n  \"jobDescription\": \"We are looking for a Backend Engineer proficient in Node.js, Express.js, REST API design, SQLite/PostgreSQL, Docker, and cloud deployment.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/improvements",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "improvements"]
+        }
+      }
+    },
+    {
+      "name": "Generate Interview Questions (AI)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeId\": {{resumeId}},\n  \"jobTitle\": \"Backend Node.js Engineer\",\n  \"jobDescription\": \"We are looking for a Backend Engineer proficient in Node.js, Express.js, REST API design, SQLite/PostgreSQL, Docker, and cloud deployment.\",\n  \"questionCount\": 8\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/interview-questions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "interview-questions"]
+        }
+      }
+    },
+    {
+      "name": "Get Analysis History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses?limit=20&offset=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses"],
+          "query": [
+            { "key": "limit", "value": "20" },
+            { "key": "offset", "value": "0" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Analysis By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/{{analysisId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "{{analysisId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Analysis By ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/analyses/{{analysisId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analyses", "{{analysisId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Resume By ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resumes", "{{resumeId}}"]
+        }
+      }
+    }
+  ]
+}
